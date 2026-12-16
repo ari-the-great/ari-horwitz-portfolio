@@ -1,26 +1,9 @@
-// Theme toggle, menus, project filters, slideshows, image zoom, scroll reveal, clip playback.
+// Menus, project filters, slideshows, image zoom, scroll reveal, clip playback.
 (function () {
   var root = document.documentElement;
   root.classList.add('js');
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-
-  // ---------- dark mode ----------
-  var themeBtn = document.querySelector('.theme-toggle');
-  function setThemeLabel() {
-    if (!themeBtn) return;
-    var dark = root.getAttribute('data-theme') === 'dark';
-    themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-  }
-  setThemeLabel();
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      setThemeLabel();
-    });
-  }
 
   // ---------- mobile menu ----------
   var nav = document.querySelector('.nav');
