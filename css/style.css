@@ -11,7 +11,8 @@
   --soft: #55554f;
   --muted: #84847d;
   --rule: #d6d5cf;
-  --accent: #b8431b;          /* used sparingly: hover, focus, current page */
+  --accent: #c94a1c;          /* signal orange: section markers, link underlines, hover */
+  --radius: 6px;
   --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --max: 1240px;
@@ -417,3 +418,19 @@ img[data-zoom] { cursor: zoom-in; }
   .pn-next:first-child { grid-column: auto; }
   .footer-inner { flex-direction: column; }
 }
+
+/* ---------- a hint of color ---------- */
+/* short orange bar where each section begins, like a tab on a drawing */
+.section-rule, .cv-head, .pn, .exo-detail { position: relative; }
+.section-rule::before, .cv-head::before, .pn::before, .exo-detail::before {
+  content: ""; position: absolute; left: 0; top: -1px; width: 56px; height: 3px; background: var(--accent);
+}
+.pn-next::before { left: auto; right: 0; }
+.arrow-link, .more { border-bottom-color: var(--accent); }
+.intro-blurb strong { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.tabs.tiles > li::before, .cv-points li::before { background: var(--accent); }
+
+/* ---------- slightly rounded photos and videos ---------- */
+.feature-media, .tile-media, .index img, .pn-media, .gallery img,
+.media:not(.icon) img, .media video, .slideshow, .embed, .exo-figure, .lightbox img { border-radius: var(--radius); }
+.tile-media, .pn-media, .slideshow, .embed { overflow: hidden; }
