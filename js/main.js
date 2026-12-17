@@ -5,6 +5,13 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
 
+  // ---------- logos: if one ever fails to load, hide it rather than show a broken-image icon ----------
+  document.querySelectorAll('img.fact-logo, img.cv-logo').forEach(function (img) {
+    function hide() { img.style.visibility = 'hidden'; }
+    if (img.complete && img.naturalWidth === 0) hide();
+    else img.addEventListener('error', hide);
+  });
+
   // ---------- mobile menu ----------
   var nav = document.querySelector('.nav');
   var navToggle = document.querySelector('.nav-toggle');
