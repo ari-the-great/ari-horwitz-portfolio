@@ -1,4 +1,4 @@
-// Menus, project filters, slideshows, image zoom, scroll reveal, clip playback.
+// Menus, slideshows, image zoom, video playback, exoskeleton explorer.
 (function () {
   var root = document.documentElement;
   root.classList.add('js');
@@ -57,19 +57,6 @@
     if (e.key === 'Escape') closeAll();
   });
 
-  // ---------- project filters (home) ----------
-  var chips = document.querySelectorAll('.chip[data-filter]');
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      var f = chip.getAttribute('data-filter');
-      chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip); });
-      document.querySelectorAll('.card[data-group]').forEach(function (card) {
-        card.hidden = !(f === 'all' || card.getAttribute('data-group') === f);
-        if (!card.hidden) card.classList.add('in');
-      });
-    });
-  });
-
   // ---------- slideshows ----------
   document.querySelectorAll('.slideshow').forEach(function (ss) {
     var track = ss.querySelector('.slides');
@@ -90,15 +77,6 @@
     ss.querySelector('.ss-next').addEventListener('click', function () { go(i + 1); });
     if (n < 2) { ss.querySelector('.ss-prev').hidden = ss.querySelector('.ss-next').hidden = true; }
     go(0);
-    // auto-cycle, paused while hovered or focused
-    if (n > 1 && !reduceMotion) {
-      var hold = false;
-      ss.addEventListener('mouseenter', function () { hold = true; });
-      ss.addEventListener('mouseleave', function () { hold = false; });
-      ss.addEventListener('focusin', function () { hold = true; });
-      ss.addEventListener('focusout', function () { hold = false; });
-      setInterval(function () { if (!hold && !document.hidden) go(i + 1); }, 3800);
-    }
   });
 
   // ---------- click an image to see it larger ----------
@@ -119,19 +97,6 @@
     document.body.appendChild(box);
   });
 
-  // ---------- scroll reveal ----------
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('in'); });
-  }
-
   // ---------- project page videos: autoplay (muted) while on screen ----------
   document.querySelectorAll('video.autoplay').forEach(function (v) {
     if (reduceMotion) return;
@@ -146,60 +111,6 @@
         });
       }, { threshold: 0.35 }).observe(v);
     } else { play(v); }
-  });
-
-  // ---------- homepage spotlight ----------
-  document.querySelectorAll('.spotlight').forEach(function (sp) {
-    var slides = sp.querySelectorAll('.sp-slide');
-    var items = sp.querySelectorAll('.sp-item');
-    var dur = parseInt(sp.getAttribute('data-interval'), 10) || 6500;
-    sp.style.setProperty('--sp-dur', dur + 'ms');
-    var cur = 0, visible = false, hover = false;
-
-    function setActive(n) {
-      cur = (n + slides.length) % slides.length;
-      slides.forEach(function (s, j) {
-        var on = j === cur;
-        s.classList.toggle('is-active', on);
-        s.setAttribute('aria-hidden', on ? 'false' : 'true');
-        var v = s.querySelector('video');
-        if (!v) return;
-        if (on && visible && !reduceMotion) { v.preload = 'auto'; v.currentTime = 0; play(v); }
-        else v.pause();
-      });
-      items.forEach(function (it, j) {
-        it.classList.toggle('is-active', j === cur);
-        // restart the progress bar animation
-        var bar = it.querySelector('.sp-bar i');
-        if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
-      });
-      // warm up the next clip
-      var nv = slides[(cur + 1) % slides.length].querySelector('video');
-      if (nv && nv.preload === 'none') nv.preload = 'metadata';
-    }
-    function updatePause() { sp.classList.toggle('is-paused', hover || !visible || reduceMotion); }
-
-    items.forEach(function (it, j) {
-      it.addEventListener('mouseenter', function () { if (j !== cur) setActive(j); });
-      it.addEventListener('focus', function () { if (j !== cur) setActive(j); });
-      var bar = it.querySelector('.sp-bar i');
-      if (bar) bar.addEventListener('animationend', function () { if (j === cur) setActive(cur + 1); });
-    });
-    sp.addEventListener('mouseenter', function () { hover = true; updatePause(); });
-    sp.addEventListener('mouseleave', function () { hover = false; updatePause(); });
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          visible = en.isIntersecting;
-          updatePause();
-          var v = slides[cur].querySelector('video');
-          if (v) { if (visible && !reduceMotion) play(v); else v.pause(); }
-        });
-      }, { threshold: 0.25 }).observe(sp);
-    } else { visible = true; }
-    updatePause();
-    setActive(0);
   });
 
   // ---------- interactive exoskeleton ----------

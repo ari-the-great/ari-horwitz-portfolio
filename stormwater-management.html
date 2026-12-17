@@ -7,8 +7,8 @@
 <meta name="description" content="A sensor box for Engineers Without Borders and the EPA Campus RainWorks challenge.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body class="page-stormwater-management">
 <a class="skip" href="#main">Skip to content</a>
@@ -22,6 +22,7 @@
       <li class="has-sub"><button class="nav-link sub-toggle" aria-expanded="false" aria-controls="sub-eng">Recent Projects<svg class="chev" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><ul class="sub" id="sub-eng"><li><a href="exoskeleton-sensor-suit.html">Upper Body Sensor Suit</a></li><li><a href="piv0t-ankle-brace.html">PIV0T Ankle Brace</a></li><li><a href="4-dof-robotic-arm.html">4 DOF Robotic Arm (TRACI)</a></li><li><a href="animatronic-eyeball.html">Animatronic Eyeball</a></li><li><a href="rehabilitation-engineering.html">Rehabilitation Engineering</a></li><li><a href="mechatronic-face-tracking.html">Mechatronic Face Tracking</a></li><li><a href="blind-ice-hockey-puck.html">Blind Ice Hockey Puck</a></li><li><a href="haptic-breathing-device-radial.html">Haptic Breathing Device (Radial)</a></li><li><a href="syringe-pump.html">Syringe Pump</a></li><li><a href="dog-harness.html">Dog Harness</a></li></ul></li>
       <li class="has-sub is-current"><button class="nav-link sub-toggle" aria-expanded="false" aria-controls="sub-old">Early Engineering Projects<svg class="chev" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><ul class="sub" id="sub-old"><li><a href="haptic-breathing-device-linear.html">Haptic Breathing Device (Linear)</a></li><li><a href="concussion-monitoring-helmet.html">Concussion Monitoring Helmet</a></li><li><a href="3d-printed-padlock.html">3D Printed Padlock</a></li><li><a href="tpu-phone-case.html">TPU Phone Case</a></li><li><a href="stormwater-management.html" aria-current="page">Stormwater Management</a></li><li><a href="assistive-dog-mobility-device.html">Assistive Dog Mobility Device</a></li></ul></li>
       <li><a class="nav-link" href="about.html">About</a></li>
+      <li><a class="nav-link" href="files/Ari-Horwitz-Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
     </ul>
   </nav>
     <div class="header-actions">
@@ -32,13 +33,13 @@
 </header>
 <main id="main" class="main">
 <div class="page-top">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#all-projects">Early Engineering Projects</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#early">Early Engineering Projects</a></nav>
 </div>
 <article class="project">
-<section class="row reveal"><div class="rt"><h1 class="ta-center">Stormwater Management for Engineers Without Borders, Vanderbilt</h1></div></section>
-<section class="row reveal"><div class="rt"><p class="ta-center">A part of the EPA's Campus RainWorks challenge, this box is designed to be placed underground on Vanderbilt's Campus to better control excess water buildup in the city. The box contains flow, turbidity, PH, and conductivity sensors.</p></div></section>
-<section class="row cols reveal" style="--cols:470fr 638fr"><div class="col"><div class="rt"><h2 class="ta-center">Mechanical Design for Sensor Components</h2></div><div class="rt"><p>One of my main roles was designing the mechanical system for the flow sensor. Using a potentiometer, connected to a three bar linkage system, when water rises in the flow box, we can measure this flow rate. We had to manually calibrate the correlation between potentiometer resistance and water level, and created a regression formula so it can run on its own. We also included a tube to siphon the water when it reaches a certain height in the box. </p></div></div><div class="col"><figure class="media" style="max-width:638px"><img src="images/37410d_fc52b4737e2548148e65d593c907b231.jpg" width="1341" height="1017" alt="Screenshot 2023-11-11 185328.png" loading="lazy" data-zoom></figure></div></section>
-<section class="row cols reveal" style="--cols:639fr 470fr"><div class="col"><figure class="media" style="max-width:639px"><img src="images/37410d_ba8389e6c886493ba2593a1754a8c551.jpg" width="1200" height="1600" alt="" loading="lazy" data-zoom></figure></div><div class="col"><div class="rt"><h2 class="ta-center">Prototpying</h2></div><div class="rt"><p>This project involved 3D printing of almost every single component. Although 3D printing is not ideal for waterproofing, we went through many filaments and tolerances to best water seal the electrical components. Since it will be exposed to nature, the box also had to survive the extreme changes in temperature and remain function whether expanding or contracting.</p></div></div></section>
+<section class="row"><div class="rt"><h1 class="ta-center">Stormwater Management for Engineers Without Borders, Vanderbilt</h1></div></section>
+<section class="row"><div class="rt"><p class="ta-center">A part of the EPA's Campus RainWorks challenge, this box is designed to be placed underground on Vanderbilt's Campus to better control excess water buildup in the city. The box contains flow, turbidity, PH, and conductivity sensors.</p></div></section>
+<section class="row cols" style="--cols:470fr 638fr"><div class="col"><div class="rt"><h2 class="ta-center">Mechanical Design for Sensor Components</h2></div><div class="rt"><p>One of my main roles was designing the mechanical system for the flow sensor. Using a potentiometer, connected to a three bar linkage system, when water rises in the flow box, we can measure this flow rate. We had to manually calibrate the correlation between potentiometer resistance and water level, and created a regression formula so it can run on its own. We also included a tube to siphon the water when it reaches a certain height in the box. </p></div></div><div class="col"><figure class="media" style="max-width:638px"><img src="images/37410d_fc52b4737e2548148e65d593c907b231.jpg" width="1341" height="1017" alt="Screenshot 2023-11-11 185328.png" loading="lazy" data-zoom></figure></div></section>
+<section class="row cols" style="--cols:639fr 470fr"><div class="col"><figure class="media" style="max-width:639px"><img src="images/37410d_ba8389e6c886493ba2593a1754a8c551.jpg" width="1200" height="1600" alt="" loading="lazy" data-zoom></figure></div><div class="col"><div class="rt"><h2 class="ta-center">Prototpying</h2></div><div class="rt"><p>This project involved 3D printing of almost every single component. Although 3D printing is not ideal for waterproofing, we went through many filaments and tolerances to best water seal the electrical components. Since it will be exposed to nature, the box also had to survive the extreme changes in temperature and remain function whether expanding or contracting.</p></div></div></section>
 </article>
 <nav class="prev-next" aria-label="More projects">
   <a class="pn pn-prev" href="tpu-phone-case.html"><div class="pn-media"><img src="images/37410d_d930c86b5306461c8b5b3f7c5b000ea0.jpg" width="1200" height="1600" alt="TPU Phone Case" loading="lazy"></div><div><span class="pn-label">← Previous project</span><span class="pn-title">TPU Phone Case</span></div></a>
@@ -58,6 +59,6 @@
     </ul>
   </div>
 </footer>
-<script src="js/main.js?v=3"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>

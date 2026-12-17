@@ -7,8 +7,8 @@
 <meta name="description" content="A linear actuator syringe pump built from the ground up.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body class="page-syringe-pump">
 <a class="skip" href="#main">Skip to content</a>
@@ -22,6 +22,7 @@
       <li class="has-sub is-current"><button class="nav-link sub-toggle" aria-expanded="false" aria-controls="sub-eng">Recent Projects<svg class="chev" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><ul class="sub" id="sub-eng"><li><a href="exoskeleton-sensor-suit.html">Upper Body Sensor Suit</a></li><li><a href="piv0t-ankle-brace.html">PIV0T Ankle Brace</a></li><li><a href="4-dof-robotic-arm.html">4 DOF Robotic Arm (TRACI)</a></li><li><a href="animatronic-eyeball.html">Animatronic Eyeball</a></li><li><a href="rehabilitation-engineering.html">Rehabilitation Engineering</a></li><li><a href="mechatronic-face-tracking.html">Mechatronic Face Tracking</a></li><li><a href="blind-ice-hockey-puck.html">Blind Ice Hockey Puck</a></li><li><a href="haptic-breathing-device-radial.html">Haptic Breathing Device (Radial)</a></li><li><a href="syringe-pump.html" aria-current="page">Syringe Pump</a></li><li><a href="dog-harness.html">Dog Harness</a></li></ul></li>
       <li class="has-sub"><button class="nav-link sub-toggle" aria-expanded="false" aria-controls="sub-old">Early Engineering Projects<svg class="chev" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg></button><ul class="sub" id="sub-old"><li><a href="haptic-breathing-device-linear.html">Haptic Breathing Device (Linear)</a></li><li><a href="concussion-monitoring-helmet.html">Concussion Monitoring Helmet</a></li><li><a href="3d-printed-padlock.html">3D Printed Padlock</a></li><li><a href="tpu-phone-case.html">TPU Phone Case</a></li><li><a href="stormwater-management.html">Stormwater Management</a></li><li><a href="assistive-dog-mobility-device.html">Assistive Dog Mobility Device</a></li></ul></li>
       <li><a class="nav-link" href="about.html">About</a></li>
+      <li><a class="nav-link" href="files/Ari-Horwitz-Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
     </ul>
   </nav>
     <div class="header-actions">
@@ -32,12 +33,12 @@
 </header>
 <main id="main" class="main">
 <div class="page-top">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#all-projects">Recent Projects</a></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="index.html#recent">Recent Projects</a></nav>
 </div>
 <article class="project">
-<section class="row reveal"><div class="rt"><h1>Linear Actuator Syringe Pump</h1></div></section>
-<section class="row reveal"><div class="rt"><h2>My Role</h2></div></section>
-<section class="row reveal"><div class="rt"><p>This project was the culmination of a semester of learning digital fabrication skills, and consisted of a team of 3 and I. The entire pump was essentially built from the ground up, consisting of CAD, circuit design, soldering, programming, and testing. I helped with all aspects of design, but most specifically, these were my focuses:</p>
+<section class="row"><div class="rt"><h1>Linear Actuator Syringe Pump</h1></div></section>
+<section class="row"><div class="rt"><h2>My Role</h2></div></section>
+<section class="row"><div class="rt"><p>This project was the culmination of a semester of learning digital fabrication skills, and consisted of a team of 3 and I. The entire pump was essentially built from the ground up, consisting of CAD, circuit design, soldering, programming, and testing. I helped with all aspects of design, but most specifically, these were my focuses:</p>
 <p class="spacer"></p>
 <ul class="tabs tiles">
 <li>
@@ -50,12 +51,12 @@
 <p>Calculations and testing for flow rate and accuracy metrics</p>
 </li>
 </ul></div></section>
-<section class="row reveal"><div class="rt"><h2>CAD Considerations</h2></div></section>
-<section class="row cols reveal" style="--cols:401fr 401fr"><div class="col"><figure class="media" style="max-width:401px"><img src="images/37410d_67155685b86b46dca5c614de2691a9f8.jpg" width="1600" height="874" alt="" loading="lazy" data-zoom></figure></div><div class="col"><div class="rt"><p>To collaborate most efficiently in our group of four, we used Fusion 360 and heavily parameterized each element. It was important to use "clean" CAD practices so that tech transfer would be seamless between team members. The assembly was important for recognizing mechanical and spatial concerns before we spent time printing each part. </p></div></div></section>
-<section class="row reveal"><div class="rt"><h2>Videos of Functional Prototype</h2></div></section>
-<section class="row cols reveal" style="--cols:324fr 401fr"><div class="col"><figure class="media" style="max-width:324px"><img src="images/37410d_1406dbd9d4024333991153b6357df12f.jpg" width="996" height="934" alt="" loading="lazy" data-zoom></figure></div><div class="col"><div class="rt"><h2>Programming</h2></div><div class="rt"><p>Pressing the latching push button turns the LED green, initiating motion, and releasing it turns the LED yellow, halting motion. The limit switch, triggered when the syringe is empty, stops the motor, turning the LED red. Non-latching push buttons control the syringe pump: the left button moves the syringe to the starting position for refilling, and the right button empties the syringe at a constant rate. My calculations for converting flow rate to a motor speed are included in the code.</p></div></div></section>
-<section class="row reveal"><div class="rt"><h2>Photo of Circuit</h2></div></section>
-<section class="row reveal"><figure class="media" style="max-width:355px"><img src="images/37410d_d9e84ca90e874aa0b8b5c809d5fc98d7.jpg" width="1200" height="1600" alt="" loading="lazy" data-zoom></figure></section>
+<section class="row"><div class="rt"><h2>CAD Considerations</h2></div></section>
+<section class="row cols" style="--cols:401fr 401fr"><div class="col"><figure class="media" style="max-width:401px"><img src="images/37410d_67155685b86b46dca5c614de2691a9f8.jpg" width="1600" height="874" alt="" loading="lazy" data-zoom></figure></div><div class="col"><div class="rt"><p>To collaborate most efficiently in our group of four, we used Fusion 360 and heavily parameterized each element. It was important to use "clean" CAD practices so that tech transfer would be seamless between team members. The assembly was important for recognizing mechanical and spatial concerns before we spent time printing each part. </p></div></div></section>
+<section class="row"><div class="rt"><h2>Videos of Functional Prototype</h2></div></section>
+<section class="row cols" style="--cols:324fr 401fr"><div class="col"><figure class="media" style="max-width:324px"><img src="images/37410d_1406dbd9d4024333991153b6357df12f.jpg" width="996" height="934" alt="" loading="lazy" data-zoom></figure></div><div class="col"><div class="rt"><h2>Programming</h2></div><div class="rt"><p>Pressing the latching push button turns the LED green, initiating motion, and releasing it turns the LED yellow, halting motion. The limit switch, triggered when the syringe is empty, stops the motor, turning the LED red. Non-latching push buttons control the syringe pump: the left button moves the syringe to the starting position for refilling, and the right button empties the syringe at a constant rate. My calculations for converting flow rate to a motor speed are included in the code.</p></div></div></section>
+<section class="row"><div class="rt"><h2>Photo of Circuit</h2></div></section>
+<section class="row"><figure class="media" style="max-width:355px"><img src="images/37410d_d9e84ca90e874aa0b8b5c809d5fc98d7.jpg" width="1200" height="1600" alt="" loading="lazy" data-zoom></figure></section>
 </article>
 <nav class="prev-next" aria-label="More projects">
   <a class="pn pn-prev" href="haptic-breathing-device-radial.html"><div class="pn-media"><img src="images/37410d_c0bee6ad354848c4916a13b1bf0fcd80.jpg" width="1123" height="1531" alt="Haptic Breathing Device (Radial)" loading="lazy"></div><div><span class="pn-label">← Previous project</span><span class="pn-title">Haptic Breathing Device (Radial)</span></div></a>
@@ -75,6 +76,6 @@
     </ul>
   </div>
 </footer>
-<script src="js/main.js?v=3"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>
