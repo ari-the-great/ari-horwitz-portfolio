@@ -219,6 +219,8 @@ strong { font-weight: 600; }
 .project .media.narrow:not(.icon) { max-width: 760px !important; }
 .media.cutout:not(.icon) img { border-radius: 0; background: none; }
 .row.cols .media video { width: 100%; }
+.row.cols.intro-split { align-items: center; }
+.row.cols.intro-split .rt > :last-child { margin-bottom: 0; }
 .row.cols.lattices .media img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
 .row.cols.photos .media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .media figcaption { margin-top: 10px; font-size: .88rem; line-height: 1.45; color: var(--soft); }
