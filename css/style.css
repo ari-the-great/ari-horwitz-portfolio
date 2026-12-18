@@ -171,6 +171,7 @@ strong { font-weight: 600; }
 .tile { grid-column: span 4; color: var(--text); text-decoration: none; }
 .tile:nth-child(1), .tile:nth-child(4) { grid-column: span 5; }
 .tile:nth-child(2), .tile:nth-child(3) { grid-column: span 7; }
+.tile:nth-child(n+8) { grid-column: span 3; }       /* the last row of four */
 .tile-media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--plate); }
 .tile:nth-child(-n+4) .tile-media { aspect-ratio: auto; height: clamp(260px, 34vw, 460px); }
 .tile-media img, .tile-media video { width: 100%; height: 100%; object-fit: cover; }
@@ -211,6 +212,12 @@ strong { font-weight: 600; }
 .rt p { margin: 0 0 .7em; }
 .rt p:last-child { margin-bottom: 0; }
 .rt p.spacer { margin: 0; height: .35em; }
+.project-meta { margin-top: 14px !important; font-family: var(--mono); font-size: .8rem; letter-spacing: .02em; line-height: 1.7; color: var(--muted); }
+.footnote { font-size: .8rem; color: var(--muted); }
+.rt sup { font-size: .7em; line-height: 0; }
+.project .media.narrow:not(.icon) { max-width: 760px !important; }
+.row.cols.photos .media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.media figcaption { margin-top: 10px; font-size: .88rem; line-height: 1.45; color: var(--soft); }
 .rt em { font-style: italic; }
 .rt a { color: var(--ink); }
 .rt a:hover { color: var(--accent); }
@@ -252,6 +259,7 @@ img[data-zoom] { cursor: zoom-in; }
 
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 32px 20px; }
 .gallery figure { margin: 0; }
+.about .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--plate); }
 .gallery figcaption { padding: 10px 0 0; font-size: .9rem; color: var(--soft); line-height: 1.45; }
 .gallery figcaption strong { display: block; font-weight: 500; color: var(--ink); font-size: 1rem; }
@@ -418,6 +426,7 @@ img[data-zoom] { cursor: zoom-in; }
   .index img { grid-column: 2; grid-row: 1 / span 2; width: 88px; height: 66px; }
   .row.cols { grid-template-columns: 1fr; }
   .exo { grid-template-columns: 1fr; }
+  .about .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .cv-entry { grid-template-columns: 1fr; gap: 4px; }
   .cv-edu, .cv-skills { grid-template-columns: 1fr; }
   .prev-next { grid-template-columns: 1fr; }
