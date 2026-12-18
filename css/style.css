@@ -394,6 +394,7 @@ img[data-zoom] { cursor: zoom-in; }
   padding: 24px; background: rgba(20, 20, 20, .92); cursor: zoom-out;
 }
 .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.lightbox img.on-white { background: #fff; padding: clamp(16px, 3vw, 40px); box-sizing: border-box; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }

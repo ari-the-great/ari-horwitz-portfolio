@@ -96,6 +96,7 @@
     box.setAttribute('aria-label', 'Enlarged image');
     var big = document.createElement('img');
     big.src = img.src; big.alt = img.alt;
+    if (img.closest('.cutout')) big.className = 'on-white';
     box.appendChild(big);
     function close() { box.remove(); document.removeEventListener('keydown', onKey); }
     function onKey(ev) { if (ev.key === 'Escape') close(); }
