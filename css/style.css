@@ -212,10 +212,12 @@ strong { font-weight: 600; }
 .rt p { margin: 0 0 .7em; }
 .rt p:last-child { margin-bottom: 0; }
 .rt p.spacer { margin: 0; height: .35em; }
+.rt p.lede { font-size: clamp(1.2rem, 1.9vw, 1.45rem); line-height: 1.4; color: var(--ink); margin-bottom: .8em; }
 .project-meta { margin-top: 14px !important; font-family: var(--mono); font-size: .8rem; letter-spacing: .02em; line-height: 1.7; color: var(--muted); }
 .footnote { font-size: .8rem; color: var(--muted); }
 .rt sup { font-size: .7em; line-height: 0; }
 .project .media.narrow:not(.icon) { max-width: 760px !important; }
+.row.cols.lattices .media img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #fff; padding: 12px; }
 .row.cols.photos .media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .media figcaption { margin-top: 10px; font-size: .88rem; line-height: 1.45; color: var(--soft); }
 .rt em { font-style: italic; }
